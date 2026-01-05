@@ -1,66 +1,69 @@
-\# Lambda Service Development Guidelines
+# Lambda Service Development Guidelines
 
 
 
-\## Infrastructure
+## Infrastructure
 
-\- Use AWS CDK (TypeScript) for all infrastructure definitions
+- Use AWS CDK (TypeScript) for all infrastructure definitions
 
-\- Follow the pattern established in \[link to example service repo once you have one]
-
-
-
-\## Testing
-
-\- Use Vitest for all testing (unit, integration, e2e)
-
-\- Pre-push hooks must run linting and tests
-
-\- Aim for \[X]% coverage on business logic (pick your number)
+- Follow the pattern established in [link to example service repo once you have one]
 
 
 
-\## Logging
+## Testing
 
-\- Use Pino for all logging, NOT console.log
+- Use Vitest for all testing (unit, integration, e2e)
 
-\- Log at appropriate levels (info, warn, error, debug)
+- Pre-push hooks must run linting and tests
 
-\- Include request IDs in all logs for tracing
-
-
-
-\## Documentation
-
-\- Create OpenAPI spec at `openapi.yaml` in repo root
-
-\- Create README.md in repo root with:
-
-&nbsp; - Service purpose and scope
-
-&nbsp; - Key endpoints summary
-
-&nbsp; - Local development setup
-
-&nbsp; - Environment variables required
-
-\- GitHub Actions must publish both to s3://\[bucket-name]/services/\[service-name]/ after successful dev deployment
+- Aim for [X]% coverage on business logic (pick your number)
 
 
 
-\## Cross-Service Integration
+## Logging
 
-\- Before integrating with another service, review its documentation at https://docs.glennsbuilds.com/services/
+- Use Pino for all logging, NOT console.log
 
-\- All service contracts are defined via OpenAPI specs at the above location
+- Log at appropriate levels (info, warn, error, debug)
+
+- Include request IDs in all logs for tracing
 
 
 
-\## Architecture Principles
+## Documentation
 
-\- Microservices should have clear boundaries
+- Create OpenAPI spec at `openapi.yaml` in repo root
 
-\- Keep services focused on single domains
+- Create README.md in repo root with:
 
-\- "Cattle not pets" - prefer rewriting over complex maintenance
+    - Service purpose and scope
+
+    - Key endpoints summary
+
+    - Local development setup
+
+    - Environment variables required
+### Service Library
+IMPORTANT
+- The service name is always the GitHub repository name. 
+Use ${{ github.event.repository.name }} in GitHub Actions.
+- GitHub Actions MUST commit and push README.md and openapi.yaml to git@github.com:melodysdad/service-documents.git subdirectories named after the the services git repo after successful dev deployment
+
+
+
+## Cross-Service Integration
+
+- Before integrating with another service, review its documentation at git@github.com:melodysdad/service-documents.git in the directory with the service name. 
+
+- All service contracts are defined via OpenAPI specs at the above location
+
+
+
+## Architecture Principles
+
+- Microservices should have clear boundaries
+
+- Keep services focused on single domains
+
+- "Cattle not pets" - prefer rewriting over complex maintenance
 
